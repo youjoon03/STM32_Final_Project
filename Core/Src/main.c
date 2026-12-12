@@ -127,13 +127,6 @@ int main(void)
   MX_ADC1_Init();
   MX_TIM3_Init();
    MX_USART2_UART_Init();
- if (__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST))
-{
-    char msg[] = "IWDG RESET DETECTED!\r\n";
-    HAL_UART_Transmit(&huart2, (uint8_t *)msg,
-                      sizeof(msg) - 1, 100);
-}
-__HAL_RCC_CLEAR_RESET_FLAGS();
   MX_TIM1_Init();
   MX_IWDG_Init();
   /* USER CODE BEGIN 2 */
@@ -152,18 +145,6 @@ __HAL_RCC_CLEAR_RESET_FLAGS();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-   /* IWDG reset test */
-if (HAL_GetTick() >= 5000U)
-{
-    char msg[] = "IWDG TEST: STOP REFRESH\r\n";
-    HAL_UART_Transmit(&huart2, (uint8_t *)msg,
-                      sizeof(msg) - 1, 100);
-
-    while (1)
-    {
-        /* Stop watchdog refresh */
-    }
-}
     /* Feed watchdog frequently; do not wait for the UART interval. */
     if (HAL_IWDG_Refresh(&hiwdg) != HAL_OK) Error_Handler();
 
