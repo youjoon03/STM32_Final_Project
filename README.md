@@ -333,3 +333,73 @@ Proteus에서 최신 소스 코드와 동일한 펌웨어를 실행하려면 빌
 - PlatformIO Documentation
 - Digilent WaveForms Documentation
 - GitHub Documentation
+
+## 15. 실험 결과 사진
+
+### 15.1 실제 하드웨어 PWM 측정
+
+#### PWM 20kHz 출력
+
+![PWM 20kHz](images/pwm_20khz.png)
+
+#### ADC 입력 전압에 따른 PWM 듀티비 변화
+
+| 0.5V | 1.0V |
+|---|---|
+| ![0.5V](images/adc_0_5v.png) | ![1.0V](images/adc_1_0v.png) |
+
+| 1.5V | 2.0V |
+|---|---|
+| ![1.5V](images/adc_1_5v.png) | ![2.0V](images/adc_2_0v.png) |
+
+#### ADC 입력 2.5V
+
+![2.5V](images/adc_2_5v.png)
+
+### 15.2 DMA 완료 콜백 측정
+
+![DMA Callback](images/dma_callback.png)
+
+### 15.3 UART 시리얼 모니터
+
+![UART Monitor](images/uart_monitor.png)
+
+### 15.4 IWDG 강제 리셋 실험
+
+![IWDG Reset](images/iwdg_reset.png)
+
+### 15.5 Proteus 시뮬레이션
+
+#### 전체 회로 구성
+
+![Proteus Circuit](images/proteus_circuit.png)
+
+#### PWM 출력 측정
+
+![Proteus PWM](images/proteus_pwm.png)
+
+| Duty 25% | Duty 75% |
+|---|---|
+| ![25%](images/proteus_pwm_25percent.png) | ![75%](images/proteus_pwm_75percent.png) |
+
+#### DMA 완료 콜백
+
+![Proteus DMA](images/proteus_dma.png)
+
+#### UART Virtual Terminal
+
+![Proteus UART](images/proteus_uart.png)
+
+### 15.6 Git 변경 이력
+
+#### Commit 기록
+
+![Git Commits](images/git_commits.png)
+
+#### IWDG 테스트 코드 추가 (+19 lines)
+
+![Git Diff Add](images/git_diff_add.png)
+
+#### 정상 동작 코드 복구 (-19 lines)
+
+![Git Diff Delete](images/git_diff_delete.png)
